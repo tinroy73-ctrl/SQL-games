@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ quest.title }} | LOTR SQL Quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <script src="/static/js/game.js" defer></script>
+</head>
+<body>
+  <div class="lotr-banner">
+    <img src="/static/img/logo.png" alt="LOTR logo" class="banner-icon left" />
+    <span>THE LORD OF THE RINGS — SQL QUEST</span>
+    <img src="/static/img/sauron.png" alt="Sauron" class="banner-icon right" />
+  </div>
+  <div class="page-shell game-shell">
+    <header class="top-bar">
+      <div>
+        <h1>{{ quest.title }}</h1>
+        <p class="story-text">{{ story }}</p>
+      </div>
+      <div class="status-panel">
+        <span>Valor: <strong>{{ points }}</strong></span>
+        <span>Shadow: <strong>{{ corruption }}</strong></span>
+        <span>Trail: <strong>{{ progress }}%</strong></span>
+      </div>
+    </header>
+    <form class="chapter-select" action="/select_chapter" method="post">
+      <label for="chapter">Choose chapter</label>
+      <select id="chapter" name="chapter" onchange="this.form.submit()">
+        {% for option in chapter_options %}
+        <option value="{{ option.id }}" {% if selected_chapter == option.id %}selected{% endif %}>{{ option.title }}</option>
+        {% endfor %}
+      </select>
+    </form>
+
+    <section class="map-panel">
+      <div class="map-heading">
+        <h2>Frodo's Route</h2>
+        <p>Each waypoint now shows a scene from Middle-earth. Follow the order to reach Mount Doom.</p>
+      </div>
+      <div class="map-grid">
+        {% for stop in map_stops %}
+        <div class="map-card {% if loop.index0 <= quest_idx %}active{% endif %}" data-stop="{{ stop }}">
+          <img src="{{ map_images[loop.index0] }}" alt="{{ stop }} map" class="map-thumb" />
+          <div class="map-label">{{ stop }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <div class="game-grid">
+      <main class="main-panel">
+        <section class="chapter-box">
+          <div class="chapter-header">
+            <div class="chapter-badge">Chapter {{ quest.id }}</div>
+            <h2>{{ quest.title }}</h2>
+          </div>
+          <p class="chapter-text">{{ quest.prompt }}</p>
+        </section>
+
+        <section class="scroll-box">
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              <div class="messages">
+                {% for category, message in messages %}
+                  <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endwith %}
+          <div class="query-controls">
+            <label for="sql_query">Write the Rune of Querying</label>
+            <textarea id="sql_query" name="sql_query" rows="6" placeholder="e.g. SELECT name, location FROM characters WHERE name = 'Frodo'" required></textarea>
+
+            <div style="display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap">
+              <button class="btn btn-primary" id="run_live">Run Live</button>
+              <form action="/submit" method="post" style="display:inline-block;margin:0">
+                <input type="hidden" name="sql_query" id="submit_sql_hidden" />
+                <button class="btn" type="submit">Cast the Query (Submit)</button>
+              </form>
+              <form action="/skip" method="post" data-skip-cost="{{ skip_cost }}" style="display:inline-block;margin-top:0">
+                <button class="btn" type="submit">Pay {{ skip_cost }} Valor to Skip Quest</button>
+              </form>
+            </div>
+          </div>
+
+          <div id="live-result-container" style="margin-top:14px"></div>
+        </section>
+
+        <section class="hint-box">
+          <h3>Guidance from the Council</h3>
+          <p>Valor measures the strength of your command. Every precise <code>SELECT</code> increases your valor and wards off the Shadow.</p>
+          <div class="hint-controls" style="margin-top:10px">
+            <button class="btn" id="get-hint">Buy Hint (cost: {{ HINT_COST if HINT_COST else 5 }} Valor)</button>
+            <div id="hint-list" style="margin-top:8px"></div>
+          </div>
+        </section>
+
+        {% if last_query is not none %}
+        <section class="result-box">
+          <h2>Query Result</h2>
+          <p class="query-text"><code>{{ last_query }}</code></p>
+          {% if last_result %}
+          <div class="result-table-wrapper">
+            <table class="result-table">
+              <thead>
+                <tr>
+                  {% for key in last_result[0].keys() %}
+                  <th>{{ key }}</th>
+                  {% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for row in last_result %}
+                {% set row_values = row.values()|list %}
+                <tr class="{% if last_feedback and last_feedback.type == 'rows' and row_values in last_feedback.expected %}match-row{% elif last_feedback and last_feedback.type == 'rows' and row_values in last_feedback.extra %}extra-row{% endif %}">
+                  {% for value in row.values() %}
+                  <td>{{ value }}</td>
+                  {% endfor %}
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <p class="no-result">No rows returned for that query.</p>
+          {% endif %}
+
+          {% if last_feedback %}
+          <div class="feedback-box">
+            <h3>Answer Feedback</h3>
+            {% if last_feedback.success %}
+              <p class="feedback-success">{{ last_feedback.message }}</p>
+            {% elif last_feedback.type == 'scalar' %}
+              <p>Expected <strong>{{ last_feedback.expected }}</strong>, but got <strong>{{ last_feedback.actual }}</strong>.</p>
+            {% elif last_feedback.type == 'set' %}
+              <p>Expected members: {{ last_feedback.expected|join(', ') }}.</p>
+              {% if last_feedback.missing %}
+                <p class="feedback-warning">Missing: {{ last_feedback.missing|join(', ') }}.</p>
+              {% endif %}
+              {% if last_feedback.extra %}
+                <p class="feedback-warning">Extra: {{ last_feedback.extra|join(', ') }}.</p>
+              {% endif %}
+            {% elif last_feedback.type == 'rows' %}
+              {% if last_feedback.missing %}
+                <p class="feedback-warning">Missing rows:</p>
+                <ul>
+                  {% for r in last_feedback.missing %}
+                    <li>{{ r|join(', ') }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              {% if last_feedback.extra %}
+                <p class="feedback-warning">Unexpected rows:</p>
+                <ul>
+                  {% for r in last_feedback.extra %}
+                    <li>{{ r|join(', ') }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            {% elif last_feedback.type == 'sequence' %}
+              <p>Expected sequence: {{ last_feedback.expected|join(' → ') }}.</p>
+              <p>Your sequence: {{ last_feedback.actual|join(' → ') }}.</p>
+            {% endif %}
+          </div>
+          {% endif %}
+        </section>
+        {% endif %}
+
+        <section class="history-box">
+          <h2>Journey Log</h2>
+          {% if history %}
+            <ul>
+              {% for item in history %}
+                <li>{{ item.quest }} — <strong>{{ item.status }}</strong></li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p>Frodo has not yet departed. The quest begins with your first command.</p>
+          {% endif %}
+        </section>
+
+        <footer class="footer-actions">
+          <form action="/reset" method="post">
+            <button class="btn btn-secondary" type="submit">Return to Bag End</button>
+          </form>
+        </footer>
+      </main>
+
+      <aside class="codex-panel">
+        <div class="panel-header">
+          <h2>Middle-earth Codex</h2>
+          <p>Study the ancient tables that hold the lore of the Fellowship.</p>
+        </div>
+        {% for table in schema %}
+        <div class="schema-box">
+          <h3>{{ table.table }}</h3>
+          <p class="schema-desc">{{ table.description }}</p>
+          <table class="schema-table" aria-label="{{ table.table }} schema">
+            <thead>
+              <tr><th>Field</th></tr>
+            </thead>
+            <tbody>
+              {% for field in table.fields %}
+              <tr><td>{{ field }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% set samples = sample_data.get(table.table, []) %}
+          <div class="sample-data">
+            <h4>Sample rows</h4>
+            {% if samples %}
+            <div class="result-table-wrapper">
+              <table class="result-table sample-table">
+                <thead>
+                  <tr>
+                    {% for col in samples[0].keys() %}
+                    <th>{{ col }}</th>
+                    {% endfor %}
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for row in samples %}
+                  <tr>
+                    {% for v in row.values() %}
+                    <td>{{ v }}</td>
+                    {% endfor %}
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            {% else %}
+            <p class="no-result">No sample data available.</p>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+
+        <section class="artifact-panel">
+          <div class="artifact-card">
+            <img src="{{ artifact_images[0] }}" alt="Ring" class="artifact-icon" />
+            <div>
+              <h3>The One Ring</h3>
+              <p>Its location and bearer are the keys to the fate of Middle-earth.</p>
+            </div>
+          </div>
+          <div class="artifact-card">
+            <img src="{{ artifact_images[1] }}" alt="Mordor" class="artifact-icon" />
+            <div>
+              <h3>Realm of Shadow</h3>
+              <p>Mordor is where the path ends. Beware corruption as you progress.</p>
+            </div>
+          </div>
+          <div class="artifact-card">
+            <img src="{{ artifact_images[2] }}" alt="Sauron" class="artifact-icon" />
+            <div>
+              <h3>Sauron's Gaze</h3>
+              <p>The Eye of Sauron sees all. Beware its watchful presence.</p>
+            </div>
+          </div>
+          <div class="artifact-card">
+            <img src="{{ artifact_images[3] }}" alt="Gollum" class="artifact-icon" />
+            <div>
+              <h3>Gollum</h3>
+              <p>Once a hobbit, now twisted by the Ring. He follows the journey...</p>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </div>
+    
+    <section class="footer-extras">
+      <div class="gallery">
+        {% for img in gallery_images %}
+        <img src="{{ img }}" alt="Scenic" />
+        {% endfor %}
+      </div>
+      <div class="trivia-list">
+        {% for t in trivia %}
+        <div class="trivia-item">• {{ t }}</div>
+        {% endfor %}
+      </div>
+      <div class="easter-egg">Easter eggs: {% for e in easter_eggs %}{{ e }} {% if not loop.last %}· {% endif %}{% endfor %}</div>
+    </section>
+    <div id="toast"></div>
+  </div>
+</body>
+</html>

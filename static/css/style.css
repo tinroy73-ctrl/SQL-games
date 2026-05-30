@@ -1,0 +1,125 @@
+﻿.schema-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+.schema-table th,
+.schema-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--muted, #cfc9c2);
+}
+.schema-table th {
+  color: var(--accent, #bfa76b);
+  font-weight: 700;
+}
+
+.artifact-icon.placeholder {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.02);
+  color: rgba(191,167,107,0.9);
+}
+/* Neo-noir theme for LOTR SQL Quest */
+:root{
+  --bg-0: #07090f;
+  --bg-1: #1b1d2b;
+  --panel: rgba(20,24,30,0.6);
+  --accent: #bfa76b;
+  --muted: #cfc9c2;
+}
+body{
+  margin:0;
+  font-family: "Inter","Segoe UI",system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at 10% 10%, var(--bg-1) 0%, var(--bg-0) 60%);
+  color: var(--muted);
+}
+.page-shell{max-width:1240px;margin:0 auto;padding:28px 24px}
+.top-bar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 0;border-bottom:1px solid rgba(255,255,255,0.03)}
+.top-bar h1{margin:0;font-size:clamp(2rem,2.4vw,2.6rem);color:var(--accent);letter-spacing:0.04em}
+.story-text{color:rgba(255,255,255,0.8);max-width:720px}
+.status-panel{display:flex;gap:10px}
+.status-panel span{background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:999px;color:var(--muted);border:1px solid rgba(255,255,255,0.04)}
+.hero{background:linear-gradient(180deg, rgba(10,12,15,0.6), rgba(6,8,12,0.8));border-radius:20px;padding:28px;box-shadow:0 12px 40px rgba(0,0,0,0.6)}
+.hero-visual img{max-width:220px;filter:grayscale(20%) contrast(1.05);border-radius:8px}
+.map-panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;margin-top:18px;border:1px solid rgba(255,255,255,0.03)}
+.map-track{display:flex;align-items:center;gap:8px;padding-top:14px}
+.map-step{display:flex;flex-direction:column;align-items:center;min-width:70px}
+.map-dot{width:22px;height:22px;background:var(--accent);border-radius:50%;box-shadow:0 0 8px rgba(191,167,107,0.18);border:2px solid rgba(0,0,0,0.4)}
+.map-link{flex:1;height:3px;background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));position:relative}
+.map-step{transition:transform 180ms ease, box-shadow 180ms ease}
+.map-step:hover{transform:translateY(-6px) scale(1.04);z-index:2}
+.map-step .map-label{transition:opacity 200ms ease, color 200ms ease}
+.map-step:focus{outline:2px solid rgba(191,167,107,0.18);box-shadow:0 8px 20px rgba(0,0,0,0.6)}
+.map-step.pulsing .map-dot{animation:pulse 650ms ease}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+
+/* Banner */
+.lotr-banner{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 14px;background:linear-gradient(90deg,#0b0d12,#151822);color:var(--accent,#bfa76b);font-family:Cinzel,serif;font-size:1.05rem;letter-spacing:0.18em;border-bottom:1px solid rgba(255,255,255,0.03);position:sticky;top:0;z-index:50}
+.lotr-banner .banner-icon{width:72px;height:72px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,0.02);padding:6px}
+.lotr-banner .banner-icon.left{margin-right:12px}
+.lotr-banner .banner-icon.right{margin-left:12px}
+
+.chapter-select{display:flex;align-items:center;gap:10px;margin:16px 0 0}
+.chapter-select label{color:rgba(255,255,255,0.75);font-size:0.95rem}
+.chapter-select select{padding:10px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.05);color:var(--muted);font-family:inherit}
+
+.result-box{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:18px;margin-top:20px;transition:transform 220ms ease,box-shadow 220ms ease;}
+.result-box:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(0,0,0,0.18)}
+.result-box h2{margin:0 0 10px;color:var(--accent)}
+.query-text{margin:0 0 14px;font-family:Consolas,monospace;font-size:0.95rem;color:rgba(255,255,255,0.8)}
+.result-table-wrapper{overflow-x:auto}
+.result-table{width:100%;border-collapse:collapse}
+.result-table th,
+.result-table td{padding:10px 12px;border:1px solid rgba(255,255,255,0.05);text-align:left;color:rgba(255,255,255,0.9)}
+.result-table th{background:rgba(255,255,255,0.04);color:var(--accent)}
+.no-result{margin:0;color:rgba(255,255,255,0.8)}
+.feedback-box{margin-top:16px;padding:14px;border-radius:14px;background:rgba(191,167,107,0.08);border:1px solid rgba(191,167,107,0.18);}
+.feedback-box h3{margin-top:0;color:#f1e2b1}
+.feedback-success{color:#c9f7be;font-weight:700}
+.feedback-warning{color:#ffd580}
+.match-row{background:rgba(89,142,96,0.12)}
+.extra-row{background:rgba(172,67,67,0.12)}
+.hint-item{margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.9);transition:background 220ms ease;}
+.hint-item:hover{background:rgba(255,255,255,0.08)}
+.map-card[title]{position:relative}
+.map-card[title]:hover::after{content:attr(title);position:absolute;left:10px;right:10px;bottom:8px;padding:8px 10px;background:rgba(11,13,18,0.96);color:#f4ecd8;font-size:0.82rem;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,0.3);white-space:normal;}
+
+.sample-data h4{margin:10px 0 8px;color:var(--accent);font-size:0.95rem}
+.sample-table td, .sample-table th{padding:8px 10px;font-size:0.9rem}
+
+.map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:18px}
+.map-card{background:rgba(255,255,255,0.04);border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.06);cursor:pointer;transition:transform 200ms ease,box-shadow 200ms ease}
+.map-card:hover,.map-card.active{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.4)}
+.map-card.pulsing{animation:pulse 650ms ease}
+.map-thumb{width:100%;height:120px;object-fit:cover;display:block}
+.map-card .map-label{padding:12px 10px;color:rgba(255,255,255,0.86);font-weight:700;text-align:center}
+
+/* Toast */
+#toast{position:fixed;left:18px;bottom:18px;padding:12px 16px;border-radius:8px;background:rgba(11,13,18,0.9);color:var(--muted,#cfc9c2);box-shadow:0 8px 30px rgba(0,0,0,0.6);opacity:0;transform:translateY(8px);transition:opacity 220ms ease,transform 220ms ease;z-index:9999}
+#toast.visible{opacity:1;transform:none}
+.game-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;margin-top:20px}
+.main-panel,.codex-panel{background:rgba(0,0,0,0.45);padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+.chapter-badge{background:rgba(191,167,107,0.12);padding:6px 12px;border-radius:999px;color:var(--accent);font-weight:700}
+.chapter-box h2{color:var(--accent);margin:0}
+.scroll-box textarea{width:100%;min-height:160px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:rgba(0,0,0,0.6);color:var(--muted);font-family:inherit}
+.btn{padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);cursor:pointer}
+.btn-primary{background:linear-gradient(90deg,#c9a75a,#8b6a2e);color:#0b0b0b;font-weight:700}
+.btn-secondary{background:transparent;color:var(--muted)}
+.hint-box{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;border:1px dashed rgba(255,255,255,0.03)}
+.history-box li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.02)}
+.artifact-card{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:12px;border-radius:10px;background:rgba(255,255,255,0.02)}
+.artifact-icon{width:64px;height:64px;border-radius:8px;object-fit:cover;display:block;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02)}
+.footer-extras{margin-top:28px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));border:1px solid rgba(255,255,255,0.02)}
+.footer-extras .gallery{display:flex;gap:10px;margin-bottom:12px}
+.footer-extras .gallery img{width:160px;height:90px;object-fit:cover;border-radius:6px;border:1px solid rgba(255,255,255,0.03)}
+.trivia-list{display:flex;flex-direction:column;gap:6px}
+.trivia-item{font-size:0.95rem;color:rgba(255,255,255,0.85)}
+.easter-egg{font-style:italic;color:rgba(191,167,107,0.95)}
+@media(max-width:900px){.game-grid{grid-template-columns:1fr}.footer-extras .gallery img{width:120px;height:72px}}

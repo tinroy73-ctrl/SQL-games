@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Victory | LOTR SQL Quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="lotr-banner">
+    <img src="/static/img/logo.png" alt="LOTR logo" class="banner-icon left" />
+    <span>THE LORD OF THE RINGS — SQL QUEST</span>
+    <img src="/static/img/sauron.png" alt="Sauron" class="banner-icon right" />
+  </div>
+  <div class="page-shell victory-shell">
+    <section class="hero hero-victory">
+      <div class="victory-copy">
+        <p class="eyebrow">The journey is complete.</p>
+        <h1>The Ring is Destroyed</h1>
+        <p class="hero-text">You guided Frodo through the old paths of Middle-earth, solving the riddles of the ages and bringing the One Ring to its end.</p>
+        <div class="final-stats">
+          <p><strong>Total Points:</strong> {{ points }}</p>
+          <p><strong>Final Corruption:</strong> {{ corruption }}</p>
+        </div>
+        <h2>Quest Log</h2>
+        <ul class="victory-log">
+          {% for item in history %}
+          <li>{{ item.quest }} — <strong>{{ item.status }}</strong></li>
+          {% endfor %}
+        </ul>
+        <form action="/reset" method="post">
+          <button class="btn btn-primary" type="submit">Play Again</button>
+        </form>
+      </div>
+      <div class="victory-visual">
+        <img src="{{ gallery_images[1] }}" alt="Mordor" />
+      </div>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neo-Noir LOTR SQL Quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="lotr-banner">
+    <img src="/static/img/logo.png" alt="LOTR logo" class="banner-icon left" />
+    <span>THE LORD OF THE RINGS — SQL QUEST</span>
+    <img src="/static/img/sauron.png" alt="Sauron" class="banner-icon right" />
+  </div>
+  <div class="page-shell intro-shell">
+    <section class="hero hero-intro">
+      <div class="hero-copy">
+        <p class="eyebrow">From parchment to prophecy.</p>
+        <h1>Lord of the Rings: Ancient SQL Quest</h1>
+        <p class="hero-text">Trace Frodo's map across Middle-earth with SQL spells. Every query is a step toward Mount Doom and the fate of the ring.</p>
+        <div class="hero-actions">
+          <form action="/game" method="get">
+            <button class="btn btn-primary" type="submit">Begin the Journey</button>
+          </form>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="{{ gallery_images[0] }}" alt="LOTR Banner" />
+      </div>
+    </section>
+  </div>
+</body>
+</html>
